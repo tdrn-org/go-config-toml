@@ -11,6 +11,31 @@ import (
 	"net/netip"
 )
 
+// AddrSpec supports Marshaling of [netip.Addr] values.
+type AddrSpec struct {
+	netip.Addr
+}
+
+// See [encoding.TextMarshaler]
+func (spec AddrSpec) MarshalText() ([]byte, error) {
+	return []byte(spec.String()), nil
+}
+
+// See [encoding.TextUnmarshaler]
+func (spec *AddrSpec) UnmarshalText(text []byte) error {
+	addrString := string(text)
+	if addrString == "" {
+		spec.Addr = netip.Addr{}
+		return nil
+	}
+	parsedAddr, err := netip.ParseAddr(addrString)
+	if err != nil {
+		return fmt.Errorf("invalid network address: '%s' (cause: %w)", addrString, err)
+	}
+	spec.Addr = parsedAddr
+	return nil
+}
+
 // NetworkSpec supports Marshaling of [netip.Prefix] values.
 type NetworkSpec struct {
 	netip.Prefix

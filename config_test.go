@@ -93,6 +93,7 @@ func TestLoadNonStrict(t *testing.T) {
 
 var defaultsData []byte = []byte(`
 duration = ""
+addr = ""
 networks = [ ]
 regexp = ""
 time_location = ""
@@ -102,6 +103,7 @@ enum = "alpha"
 
 type Config struct {
 	Duration     config.DurationSpec     `toml:"duration,omitempty"`
+	Addr         config.AddrSpec         `toml:"addr,omitempty"`
 	Networks     config.NetworkSpecs     `toml:"networks,omitempty"`
 	TimeLocation config.TimeLocationSpec `toml:"time_location,omitempty"`
 	URLs         config.URLSpecs         `toml:"urls,omitempty"`
